@@ -1,0 +1,33 @@
+services:
+  piper_sim:
+    build: .
+    image: piper_sim:latest
+    container_name: piper_sim
+    network_mode: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      # 使用宿主机实际 IP，绕过 Rootless Docker 的 localhost 隔离
+      - DISPLAY=10.5.20.132:809 # ${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # 挂载整个当前目录到容器内，方便实时修改环境配置
+      - .:/root/Piper_ROS2_Gazebo_Env
+    # 覆盖入口点，确保 command 被正确执行
+    entrypoint: []
+    # 启动命令：执行挂载目录下的启动脚本
+    command: >
+      /root/Piper_ROS2_Gazebo_Env/startup.sh
+
