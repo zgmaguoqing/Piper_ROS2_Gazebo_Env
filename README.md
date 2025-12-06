@@ -124,3 +124,6 @@ This environment is designed to run alongside a separate VLM (Vision-Language Mo
 - Both containers should use `network_mode: host`.
 - The VLM container can subscribe to camera topics (e.g., `/sim_cam/rgb_camera/image_raw`) and publish joint commands to control the robot.
 
+## Acknowledgment
+
+https://github.com/agilexrobotics/piper_ros
